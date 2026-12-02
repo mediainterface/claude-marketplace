@@ -72,6 +72,7 @@ Each item has exactly one durable home:
 | The reason a piece of code is the way it is | Inline in the code, as its own reason — noted now, written with the implementation |
 | Requirement, acceptance criterion, scope boundary | The work item (user story) |
 | Recurring "how we write code" rule | A convention — a check, a doc comment, a `CLAUDE.md` section or a `.claude/rules/` file, per **Conventions** in [../memory-bank-shared/REFERENCE.md](../memory-bank-shared/REFERENCE.md) |
+| How a feature or surface looks and behaves, revisions included | The feature's page in the product documentation, plus the reason inline in the code |
 | Significant decision (hard to reverse, eases future decisions, protected product decision, breaks a pattern, cross-cutting) | A Decision Record → invoke the `create-decision` skill (one record per decision) |
 | Recurring pattern or pitfall | A Lesson Learned → invoke the `create-lesson-learned` skill |
 
@@ -81,19 +82,9 @@ the significance triage in
 [../memory-bank-shared/REFERENCE.md](../memory-bank-shared/REFERENCE.md) still decides
 what becomes a record.
 
-Run that triage **here**, and name the evidence with the criterion:
-
-- **Hard to reverse** — what a revert costs, and which of stack / library / data
-  format / build mechanism it is.
-- **Eases future decisions** — the next case the rule decides without re-deciding.
-- **Product decision** — what the user notices, and who would roll it back unknowingly.
-- **Breaks a pattern** — which existing pattern it breaks.
-- **Cross-cutting** — the concrete features/apps/teams.
-
-Then the three **exclusions**, any of which overrides a ticked criterion — one feature
-without effect on others, nothing changed about appearance/stability/behavior/dev
-experience, a whole-app detail that is neither a product decision nor hard to revise →
-no record, the reason goes inline into the code.
+Run that triage **here**: name, with each criterion, the evidence its row in **Evidence
+required** asks for, and the serious alternative. Then check the **Exclusions** there, any of
+which overrides a ticked criterion → no record, routed per its table.
 
 If it stays undecidable after the evidence is named, the spec PR does **not** carry a
 record — but it does go up: the open question blocks the record, not the spec. State the

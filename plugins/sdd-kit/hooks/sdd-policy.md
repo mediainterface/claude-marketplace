@@ -97,14 +97,19 @@ when you affirm it — the evidence each one needs is in brackets:
   library, a stored data format, the build or distribution mechanism. *(What
   a revert costs, and which of the four it is.)*
 - **Eases the team's future decisions** — a rule the next feature applies
-  without deciding the question again. *(The next case the rule decides.)*
-- **Product decision to be protected** from being silently rolled back.
-  *(What the user notices, and who would roll it back unknowingly.)*
-- **Breaks an existing pattern.** *(Which pattern. One that follows the
-  project's established pattern applies a decision, it does not break one.)*
+  without deciding the question again. *(The next case: another feature with the same question,
+  not the next entry in the same feature.)*
+- **Product decision to be protected** from being silently rolled back. *(What the user or the
+  business gives up for it, and why a comment at the code is not enough.)*
+- **Breaks an existing pattern.** *(Which pattern — written down in a record, a convention or a
+  `CLAUDE.md`, or the app's architecture. One that follows the project's established pattern
+  applies a decision, it does not break one.)*
 - **Cross-cutting** — it shapes several features durably, and different
-  implementations would behave differently for the user. *(The concrete
-  features, apps, or teams.)*
+  implementations would behave differently for the user. *(The concrete features, apps, or
+  teams, each with its own surface; many files of one feature are reach, not cross-cutting.)*
+
+Every record also names its **serious alternative**: the rejected option someone would seriously
+have chosen, and what it would have brought.
 
 Exclusions, each of which overrides a ticked criterion:
 
@@ -113,12 +118,17 @@ Exclusions, each of which overrides a ticked criterion:
   experience**.
 - It is a **detail that touches the whole app** but is neither a product
   decision nor hard to revise.
+- It is **feature design** — how a feature or surface looks and behaves, a revision after user
+  feedback or usability tests included.
+- There is **no real alternative** — every rejected option is a defect, clearly worse UX, or a
+  breach of an established standard (an OS convention, WAI-ARIA, OWASP).
 
 Otherwise do not propose one — a recurring coding rule is a convention (see
 the end of this section), an observed pitfall goes to `/create-lesson-learned`,
-a project-level instruction to the `CLAUDE.md` of that level, a one-off local
-design choice inline in the code as its own reason. The spec and the PR
-description are **not** a storage location: both are transient.
+a project-level instruction to the `CLAUDE.md` of that level, feature design to the feature's
+page in the product documentation plus an inline reason, a one-off local design choice inline in
+the code as its own reason. The spec and the PR description are **not** a storage location: both
+are transient.
 
 Behavior that an exclusion catches — sitting at one spot, in one feature —
 gets an **inline reason in the code**, not a record. All of this applies where
@@ -147,10 +157,10 @@ A record that does pass also holds its form:
 - **No links** to work items, PRs, specs, or plans.
 - **No justification prose**, and the record stands on its own.
 
-Body sections: *Context and problem* (one paragraph), *Considered options*,
-*Decision* (chosen option plus bullets with the reasoning and the rejected
-alternatives), *Consequences* — no "Decision drivers" and no per-option
-pros-and-cons list.
+Body sections: *Context and problem* (one paragraph), *Considered options* (only options someone
+would seriously have chosen), *Decision* (chosen option plus bullets with the reasoning and the
+rejected alternatives), *Consequences* — no "Decision drivers" and no per-option pros-and-cons
+list.
 
 Records live on Memory Bank **levels**: place each record in the
 `docs/decisions/` (or `docs/learnings/`) of the right level. A record

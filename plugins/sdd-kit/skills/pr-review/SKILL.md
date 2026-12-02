@@ -267,19 +267,11 @@ Runs when Phase A.5 classified this as an implementation PR. Skip this whole set
      [../memory-bank-shared/REFERENCE.md](../memory-bank-shared/REFERENCE.md)): a one-off local
      choice is **no finding**, a recurring coding rule is a convention (placed per
      **Conventions** there), an observed pitfall goes to `sdd-kit:create-lesson-learned`. A
-     criterion counts only with **evidence you can name from this codebase**:
-     - **Hard to reverse** — what a revert costs, and which of stack / library / data format /
-       build mechanism it is.
-     - **Eases future decisions** — the next case the rule decides without re-deciding.
-     - **Product decision** — what the user notices, and who would roll it back unknowingly.
-     - **Breaks a pattern** — the existing pattern the change *replaces*. One that follows the
-       established feature/route pattern applies a decision, it doesn't break one.
-     - **Cross-cutting** — the concrete features/apps/teams.
+     criterion counts only with the evidence its row in **Evidence required** there asks for,
+     named from this codebase, plus the serious alternative.
 
-     The three **exclusions** apply even when a criterion held — one feature without effect on
-     others, nothing changed about appearance/stability/behavior/dev experience, a whole-app
-     detail that is neither a product decision nor hard to revise → **no ADR finding**, at most
-     a 🟢 asking for an inline reason in the code. Undecidable even after the evidence is
+     The **Exclusions** there apply even when a criterion held → **no ADR finding**, at most a
+     🟢 asking for the home its routing table names. Undecidable even after the evidence is
      named — evidence and exclusion both fitting — is a 🟢 that names both sides and suggests
      putting the case to the Hüter-Trio, never a demanded record: the author would write one
      that a second record has to supersede.
@@ -441,11 +433,8 @@ what the spec **proposes** instead of to code that exists.
   `Deprecated`, or `Declined` decision plans against an outdated one. Point to what applies now.
 - **Does the spec take a decision that needs a record?** Run the **significance triage** from
   [../memory-bank-shared/REFERENCE.md](../memory-bank-shared/REFERENCE.md) with its evidence
-  named from this codebase — the existing pattern it breaks, the next case the rule decides, what
-  the user notices, the concrete features/apps/teams, the revert cost — then the three
-  **exclusions**: one feature without effect on others, nothing changed about
-  appearance/stability/behavior/dev experience, a whole-app detail that is neither a product
-  decision nor hard to revise → no record, an inline reason in the code.
+  (**Evidence required** there) named from this codebase, then its **Exclusions** → no record,
+  the home its routing table names.
   A record the spec's own *Memory Bank* section already writes out gets the same triage as one
   that is merely proposed, including the records riding along in this PR (`/spec-pr` bundles
   them deliberately, so they are under review here too).
@@ -777,8 +766,8 @@ The language contract:
 | Review reported without checking the decision records | The ADR dimension is mandatory on every review — no decision records found is a reported result, not a skip. |
 | Only the root `docs/decisions/` read, nested levels ignored | Records live on Memory Bank levels — glob every `docs/decisions/` above the changed paths (`apps/*/`, `services/*/`, root). |
 | A missing ADR claimed for a one-off local choice | Apply the significance triage first; below the bar it is a convention, a lesson learned, or nothing. |
-| A criterion affirmed on a formality („legt IPC-Kanäle an" = bricht ein Pattern, „künftige Fälle" = erleichtert Entscheidungen) | Each criterion needs evidence from this codebase: the pattern it breaks, the next case the rule decides, what the user notices, the concrete features/apps/teams, the revert cost. No evidence, no criterion. |
-| ADR demanded although the behavior sits at one spot and reverts in a line | The exclusions override a ticked criterion — one feature without effect on others, nothing changed about appearance/stability/behavior/dev experience → an inline reason in the code, no record. |
+| A criterion affirmed on a formality („legt IPC-Kanäle an" = bricht ein Pattern, „künftige Fälle" = erleichtert Entscheidungen) | Each criterion needs the evidence the shared reference's **Evidence required** table asks for, named from this codebase. No evidence, no criterion. |
+| ADR demanded although the behavior sits at one spot and reverts in a line, or only describes how a feature looks and behaves | The exclusions in the shared reference override a ticked criterion → the home its routing table names, no record. |
 | Green tests taken as proof, tests only counted | Ask per test: would it fail if the behavior were wrong? Name the production-code change that turns it red. |
 | A test that mirrors the code (mock-call assertions, tautologies, `toBeDefined()`) waved through | It cannot fail by construction and reads as coverage forever — at least 🟡, with the sabotage that stays green in the suggestion. |
 | Bugfix merged without a test reproducing the bug | Ask for the regression test at the lowest level where the bug is reproducible. |

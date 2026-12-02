@@ -52,22 +52,23 @@ criterion *and* its evidence to the user in one line before going on (see
 - **Hard to reverse** — what a revert costs, and whether it is the stack, a
   load-bearing library, a stored data format, or the build/distribution
   mechanism.
-- **Eases future decisions** — the next case the rule decides without
-  re-deciding.
-- **Product decision** — what the user notices, and who would roll it back
-  unknowingly.
-- **Breaks a pattern** — which existing pattern it breaks.
-- **Cross-cutting** — the concrete features/apps/teams, and how a different
-  implementation would behave differently for the user.
+- **Eases future decisions** — the next case the rule decides without re-deciding: another
+  feature with the same question, not the next entry in the same feature.
+- **Product decision** — what the user or the business gives up for it, and why a comment at the
+  code is not enough.
+- **Breaks a pattern** — which written-down pattern (a record, a convention, a `CLAUDE.md`) or
+  which part of the app's architecture it breaks.
+- **Cross-cutting** — the concrete features/apps/teams, each with its own surface, and how a
+  different implementation would behave differently for the user.
+
+For every record, also name the **serious alternative**: the rejected option someone would
+seriously have chosen, and what it would have brought.
 
 An unnamed criterion does not count, and a piece of evidence that has to be
 spoken usually falls apart while you speak it.
 
-Then check the three **exclusions** even when a criterion held — one feature
-without effect on others; nothing changed about appearance, stability,
-behavior or dev experience; a detail touching the whole app that is neither a
-product decision nor hard to revise. Any of them → **no record**. Say which
-one bit, suggest an inline reason in the code, and stop.
+Then check the **Exclusions** in the shared reference even when a criterion held. Any of them →
+**no record**. Say which one bit, route per the table there, and stop.
 
 **When the gate stays unclear, this skill stops here** (see **When the gate
 is genuinely unclear** in the shared reference). This is not the escape hatch
@@ -141,7 +142,8 @@ written), suggest them instead of asking again.
    - Infrastructure
 3. **Context and problem**: What is the situation? What is the problem?
    (one paragraph)
-4. **Considered options**: Which alternatives were evaluated? (at least 2)
+4. **Considered options**: Only options someone would seriously have chosen. If one has to be
+   invented to fill the section, the gate has failed: create nothing, and route per Step 2.
 5. **Decision**: Which option was chosen, why, and why the alternatives were
    rejected
 6. **Consequences**: What follows from this, positive and negative?
@@ -296,4 +298,4 @@ Show the user:
   renaming is what causes stale references.
 - When the user asks about available categories: the list is fixed and can
   only be extended by the Hüter-Trio, in the shared reference. The same holds
-  for the five significance criteria and the three exclusions.
+  for the significance criteria and the exclusions.
