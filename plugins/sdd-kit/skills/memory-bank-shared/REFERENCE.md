@@ -85,6 +85,14 @@ exclusions are not:
   experience**.
 - It is a **detail that touches the whole app** but is neither a product
   decision nor hard to revise.
+- It is **feature design**: how a feature or surface looks and behaves — what a menu, a dialog or
+  a card offers, when something locks, what gets copied. This holds for a revision after user
+  feedback or usability tests too, and when several functions sit on that surface. Such a record
+  only describes the feature's current state; *warning sign*: it would have to be superseded by
+  the feature's next UX change.
+- There is **no real alternative**: every rejected option is a defect, clearly worse UX, or a
+  breach of an established standard (an OS convention, WAI-ARIA, OWASP). The choice is then
+  standard behavior, which nobody needs a record to keep.
 
 ### Evidence required
 
@@ -95,10 +103,14 @@ criterion is **not** met, however plausible it reads:
 | Criterion | Name this |
 |---|---|
 | Hard to reverse | what a **revert costs** (files, migrations, released data, other teams) — and which of stack / library / data format / build mechanism it is. |
-| Eases future decisions | the **next case** the rule would decide without re-deciding. "Someone will need this" does not count. |
-| Product decision | what the **user notices**, and who would roll it back unknowingly. |
-| Breaks a pattern | which **existing pattern** it breaks. An interface that follows the project's established pattern (a feature slice, the usual IPC/route layout) *applies* an existing decision — it does not break one. |
-| Cross-cutting | the concrete **features / apps / teams** shaped by it, and how a different implementation would behave differently for the user. |
+| Eases future decisions | the **next case** the rule would decide without re-deciding — another feature facing the same question, not the next entry in the same feature. "Someone will need this" does not count. |
+| Product decision | what the **user or the business gives up** for it, and why a comment at the code is not enough. "Someone would roll it back" alone does not count: the inline reason guards against that. |
+| Breaks a pattern | which **existing pattern** it breaks — one written down (a record, a convention, a `CLAUDE.md`) or the app's architecture, not the way a few slices happen to be written. An interface that follows the project's established pattern (a feature slice, the usual IPC/route layout) *applies* an existing decision — it does not break one. |
+| Cross-cutting | the concrete **features / apps / teams** shaped by it — different features with their own surfaces — and how a different implementation would behave differently for the user. Many files touched by one feature are reach, not cross-cutting. |
+
+Every record also names its **serious alternative**: the rejected option someone would seriously
+have chosen, and what it would have brought. Without one, the *no real alternative* exclusion
+bites.
 
 If no criterion applies — or an exclusion bites — **no Decision Record** is
 created. Route instead:
@@ -111,6 +123,7 @@ created. Route instead:
 | Recurring rule across apps or services | Convention in `.claude/rules/` (short rule + example + optional `paths:` frontmatter) |
 | Observation / pitfall | `/create-lesson-learned` |
 | Project-level instruction (structure, commands) | The `CLAUDE.md` of that level |
+| Feature design, revisions included | The feature's page in the product documentation, plus the reason inline in the code |
 | One-off local design choice | Inline in the code, as its own reason — no record |
 
 The first four rows are conventions; **Conventions** below decides which row one takes.
@@ -193,6 +206,22 @@ channels follow the app's established feature-slice pattern, so they apply an
 existing decision instead of breaking one, and there is exactly **one** such
 field today — the next case was speculation, not a case. The first exclusion
 bites as well: one feature, no effect on others → an inline reason in the code.
+
+**No record** — standard UX of one surface: an editor's menu shows every entry, a disabled entry
+explains why it cannot act, and every entry is reachable by keyboard. Claimed *product decision*
+(a later reader would roll it back), *breaks a pattern* (three feature slices hide what cannot
+act) and *eases future decisions* (every further AI task joins the menu). None holds: the inline
+reason guards against the rollback, three slices written alike are a habit and not a recorded
+pattern, and the next AI task is the next entry in the same menu. Both *feature design* and *no
+real alternative* bite: hidden or mouse-only entries are worse UX, not an option anyone would
+seriously choose → the product documentation page plus an inline reason in the code.
+
+**No record** — feature iteration: an AI suggestion card locked the text while a suggestion was
+open; four days later a second record superseded the first, because the lock got in the way in
+use. Claimed *cross-cutting* (it spans editor, menu, toolbar and templates), which is the reach of
+one feature's code, not several features with their own surfaces. *Feature design* bites, and the
+second record is its warning sign come true → the product documentation page, the reason for the
+current lock inline in the code.
 
 **Record** — cross-feature communication runs through an owner-side bridge
 store. *Breaks a pattern*: it replaces the direct store imports features used
